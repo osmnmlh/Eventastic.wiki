@@ -40,27 +40,30 @@ per time period, additional options, and payment instructions.
 
 | ID    | User Role   | Requirement Description |
 |-------|-------------|------------------------|
-| UR-20 | Participant | The system must allow participants to view a list of events with open registration.  |
-| UR-21 | Participant | The system must allow participants to view the details of a specific event, including description, registration types, prices per time period, additional options and payment instructions.  |
-| UR-22 | Participant | The system must allow participants to fill in a registration form with personal data, select their registration type (student or non-student), and choose any desired additional options.  |
-| UR-23 | Participant | The system must automatically identify the current registration period and display the total amount to be paid.  |
-| UR-24 | Participant | After submitting their registration, participants must receive clear payment instructions for completing the bank transfer (including IBAN and mandatory transfer description).  |
-| UR-25 | Participant | Participants must be informed that their registration will remain in a pending payment status until the transfer is verified by the administrators.  |
-| UR-26 | Participant | Optionally, participants should be able to view the status of their registrations (e.g., pending payment, paid). *(Derived requirement)* |
+| UR-14 | Participant | The system must allow participants to view a list of events with open registration.  |
+| UR-15 | Participant | The system must allow participants to view the details of a specific event, including description, registration types, prices per time period, additional options and payment instructions.  |
+| UR-16 | Participant | The system must allow participants to fill in a registration form with personal data, select their registration type (student or non-student), and choose any desired additional options.  |
+| UR-17 | Participant | The system must automatically identify the current registration period and display the total amount to be paid.  |
+| UR-18 | Participant | After submitting their registration, participants must receive clear payment instructions for completing the bank transfer (including IBAN and mandatory transfer description).  |
+| UR-19 | Participant | Participants must be informed that their registration will remain in a pending payment status until the transfer is verified by the administrators.  |
+| UR-20 | Participant | Optionally, participants should be able to view the status of their registrations (e.g., pending payment, paid). *(Derived requirement)* |
 
----
-
+## 3. Organizer
 
 | **ID** | **User Role** | **Requirement Description** |
-| UR-01    | Organizer | The system must allow the organizer to create and configure events. |
-| UR-02    | Organizer | The system must allow the organizer to approve or reject team registrations. |
-| UR-03    | Organizer | The system must allow the organizer to manage match schedules and assign referees. |
+| UR-21    | Organizer | The system must allow the organizer to create and configure events. |
+| UR-22    | Organizer | The system must allow the organizer to approve or reject team registrations. |
+| UR-23    | Organizer | The system must allow the organizer to manage match schedules and assign referees. |
+| UR-24    | Organizer | The system must allow the organizer to generate certificates or badges for participants automatically after event completion.|
+| UR-25    | Organizer | The system must allow the organizer to create and manage event surveys or feedback forms for post-event evaluation. |
 
----
+## 4. Event Staff
 
 | ID    | User Role        | Requirement Description |
 |-------|------------------|------------------------|
-| UR-30 | Event Staff | The system must allow the check-in operator to search for participants by name or email on the day of the event.  |
-| UR-31 | Event Staff | The system must display the participant’s registration type, registration phase, additional options and payment status.  |
-| UR-32 | Event Staff | The system must only allow check-in to be completed for participants whose payment status is confirmed as paid.  |
-| UR-33 | Event Staff | In exceptional cases where on-site payment is allowed, the system must allow the operator to record the presented proof of bank transfer before completing entry.  |
+| UR-26 | Event Staff | The system must allow the check-in operator to search for participants by name or email on the day of the event.  |
+| UR-27 | Event Staff | The system must display the participant’s registration type, registration phase, additional options and payment status.  |
+| UR-28 | Event Staff | The system must only allow check-in to be completed for participants whose payment status is confirmed as paid.  |
+| UR-29 | Event Staff | In exceptional cases where on-site payment is allowed, the system must allow the operator to record the presented proof of bank transfer before completing entry.  |
+| UR-30 | Event Staff | The system must allow to scan QR codes or barcodes on tickets or badges for faster check-in. |
+| UR-31 | Event Staff | The system must allow event staff to update the participant’s attendance status in real time. |
