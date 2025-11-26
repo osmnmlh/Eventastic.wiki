@@ -50,7 +50,7 @@ per time period, additional options, and payment instructions.
 
 ## 3. Organizer
 
-| **ID** | **User Role** | **Requirement Description** |
+| ID | User Role | Requirement Description |
 | UR-21    | Organizer | The system must allow the organizer to create and configure events. |
 | UR-22    | Organizer | The system must allow the organizer to approve or reject team registrations. |
 | UR-23    | Organizer | The system must allow the organizer to manage match schedules and assign referees. |
