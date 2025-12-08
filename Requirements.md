@@ -1,7 +1,7 @@
 # Eventastic – Requirements Elicitation and Clarification
 
 This document analyses the initial client description of **Eventastic** and derives a first, clarified version of the requirements for the backend event management system.  
-The source description is reproduced and interpreted from the Eventastic specification provided by the client. :contentReference[oaicite:0]{index=0}
+The source description is reproduced and interpreted from the Eventastic specification provided by the client.
 
 
 ---
