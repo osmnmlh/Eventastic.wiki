@@ -1,70 +1,274 @@
-# Eventastic – Event Management System
+# Eventastic – Requirements Elicitation and Clarification
 
-## Purpose
-The purpose of the system is to consists of an event management application designed to 
-support the entire process of organizing, registering for, and participating in activities such as 
-conferences, workshops, or thematic meetings. The Eventastic system provides us centralized system that allows for the management of 
-multiple events simultaneously, enables participants to register online, handles payments 
-associated with each registration, and facilitates check-in on the day of the event.
-
-## Who are the users?
-* **Admin** - responsible for creating and managing events, and participants, who register for available events.
-* **Participants** - view the list of events with open registration, access the details page for 
-each event, and see information such as the description, available registration types, prices 
-per time period, additional options, and payment instructions. 
-* **Organizer** - organize the events.
-* **Event Staff** - Quickly verify who has paid and allow entry on event day.
-
-## User Requirements List
-
-## 1. Admin Requirements
-
-| ID    | User Role | Requirement Description |
-|-------|-----------|------------------------|
-| UR-01 | Admin     | The system must allow the admin to create a new event with name, description, location, dates, time, maximum number of participants, and overall registration period.  |
-| UR-02 | Admin     | The system must allow the admin to define multiple registration phases (early, late, on-event) with distinct prices for each phase.  |
-| UR-03 | Admin     | The system must allow the admin to define different prices per registration phase for student and non-student participants.  |
-| UR-04 | Admin     | The system must automatically calculate the applicable registration price based on the date in which the participant registers.  |
-| UR-05 | Admin     | The system must allow the admin to define additional options (e.g., lunch, dinner, coffee breaks, activities), each with an individual price and an indication if it is optional or mandatory.  |
-| UR-06 | Admin     | The system must allow the admin to view a list of participants for each event, including their registration type, registration phase, selected options, total amount and payment status.  |
-| UR-07 | Admin     | The system must allow the admin to record payment information related to bank transfers (amount, date, notes, confirmation).  |
-| UR-08 | Admin     | The system must allow the admin to change the payment status of a registration from pending to paid (and handle exceptional corrections).  |
-| UR-09 | Admin     | The system must allow the admin or check-in operator to search for participants by name or email on the day of the event.  |
-| UR-10 | Admin     | The system must allow the admin or check-in operator to register a check-in for participants whose payment has been confirmed.  |
-| UR-11 | Admin     | The system should allow the admin to export or print participant lists for logistical preparation of the event.  |
-| UR-12 | Admin     | The system should allow filtering of participants by payment status, registration phase or selected options. *(Derived requirement)* |
-| UR-13 | Admin     | The system should provide a quick overview of the total number of participants and total expected revenue per event. *(Derived requirement)* |
+This document analyses the initial client description of **Eventastic** and derives a first, clarified version of the requirements for the backend event management system.  
+The source description is reproduced and interpreted from the Eventastic specification provided by the client. :contentReference[oaicite:0]{index=0}
 
 
-## 2. Participant Requirements
+---
 
-| ID    | User Role   | Requirement Description |
-|-------|-------------|------------------------|
-| UR-14 | Participant | The system must allow participants to view a list of events with open registration.  |
-| UR-15 | Participant | The system must allow participants to view the details of a specific event, including description, registration types, prices per time period, additional options and payment instructions.  |
-| UR-16 | Participant | The system must allow participants to fill in a registration form with personal data, select their registration type (student or non-student), and choose any desired additional options.  |
-| UR-17 | Participant | The system must automatically identify the current registration period and display the total amount to be paid.  |
-| UR-18 | Participant | After submitting their registration, participants must receive clear payment instructions for completing the bank transfer (including IBAN and mandatory transfer description).  |
-| UR-19 | Participant | Participants must be informed that their registration will remain in a pending payment status until the transfer is verified by the administrators.  |
-| UR-20 | Participant | Optionally, participants should be able to view the status of their registrations (e.g., pending payment, paid). *(Derived requirement)* |
+## Section A: Analysis of Ambiguities & Assumptions
 
-## 3. Organizer
+This section identifies points in the client description that are vague, underspecified, or technically risky, and documents **explicit decisions** we will follow in this project.
 
-| ID | User Role | Requirement Description |
-|-------|------------------|------------------------|
-| UR-21    | Organizer | The system must allow the organizer to create and configure events. |
-| UR-22    | Organizer | The system must allow the organizer to approve or reject team registrations. |
-| UR-23    | Organizer | The system must allow the organizer to manage match schedules and assign referees. |
-| UR-24    | Organizer | The system must allow the organizer to generate certificates or badges for participants automatically after event completion.|
-| UR-25    | Organizer | The system must allow the organizer to create and manage event surveys or feedback forms for post-event evaluation. |
+### A1. Participant Authentication and Identity
 
-## 4. Event Staff
+**Ambiguity**  
+The description states that participants *“view events and register”* but does not specify whether they must:  
+- create an account and log in, or  
+- register as “guests” by simply filling in a form using name and email.
 
-| ID    | User Role        | Requirement Description |
-|-------|------------------|------------------------|
-| UR-26 | Event Staff | The system must allow the check-in operator to search for participants by name or email on the day of the event.  |
-| UR-27 | Event Staff | The system must display the participant’s registration type, registration phase, additional options and payment status.  |
-| UR-28 | Event Staff | The system must only allow check-in to be completed for participants whose payment status is confirmed as paid.  |
-| UR-29 | Event Staff | In exceptional cases where on-site payment is allowed, the system must allow the operator to record the presented proof of bank transfer before completing entry.  |
-| UR-30 | Event Staff | The system must allow to scan QR codes or barcodes on tickets or badges for faster check-in. |
-| UR-31 | Event Staff | The system must allow event staff to update the participant’s attendance status in real time. |
+**Risks**  
+- Without authentication, it is harder for participants to track their registrations or correct mistakes.  
+- With mandatory accounts, the user flow becomes more complex and heavier for a simple university-level system.
+
+**Decision A1**  
+For this project:
+
+> **Participants will not be required to have user accounts or log in.**  
+> Each registration is created through a public form and is identified by the participant’s email address and the event.
+
+If later we need a “view my registration status” feature, it will be implemented by sending a unique link to the participant’s email rather than by username/password login.
+
+---
+
+### A2. “Student vs Non-student” Verification
+
+**Ambiguity**  
+The system has different prices for **Student** vs **Non-student** registrations, but the description does not define how “Student” status is verified.
+
+**Risks**  
+- If no verification exists, users may falsely choose “Student” to pay less.  
+- Strong verification (e.g., integration with university systems) is outside the scope of the assignment and not mentioned in the original text.
+
+**Decision A2**  
+
+> The system will treat **Student / Non-student as a self-declared field** in the registration form.  
+> No external validation service will be integrated. Administrators may manually audit or correct registrations based on external evidence (e.g., student card) if needed.
+
+This keeps the backend design simple and consistent with the original scenario.
+
+---
+
+### A3. Maximum Number of Participants and Overbooking
+
+**Ambiguity**  
+The description mentions a **“maximum number of participants”** per event but does not specify:
+
+- whether this limit applies to **registered** or only **paid** participants, and  
+- what happens when the limit is reached (block registrations, waitlist, or overbooking).
+
+**Risks**  
+- If we count only **paid** registrations, we may oversell seats when multiple bank transfers arrive in a short time.  
+- If we count all **registrations** (pending + paid), we may end up with many *pending* participants who never pay, and empty seats.
+
+**Decision A3**  
+
+> The system will use the **total number of registrations (pending + paid)** to enforce the maximum capacity.  
+> Once the maximum number of registrations is reached, **new registrations will be blocked** for that event. No automated waitlist will be implemented in this version.
+
+The responsibility to manage overbooking or manual exceptions remains with administrators.
+
+---
+
+### A4. Registration Phases and Date/Time Boundaries
+
+**Ambiguity**  
+The text defines three phases: **Early, Late, During Event**, each with different prices, but does not specify:
+
+- exact rules when **dates overlap** or are misconfigured, or  
+- what happens when the current date is outside all phases but still inside the overall registration period.
+
+**Risks**  
+- Misconfigured phases can lead to inconsistent pricing.  
+- Participants might be allowed to register with no valid price if phase logic is unclear.
+
+**Decision A4**  
+
+> For each event, registration is only allowed within the **overall registration period** defined by the admin.  
+> Inside that period, exactly **one active registration phase** must apply for any given date/time:
+> - Phases must **not overlap** in time.
+> - If no phase is active for the current moment, **registration is blocked** and the system informs the participant that registrations are closed.
+
+The backend will validate phase configurations to avoid overlaps.
+
+---
+
+### A5. On-site Payments and Proof Handling
+
+**Ambiguity**  
+The description mentions that *“if the organization exceptionally allows payment on-site, proof of bank transfer is required and registered before entry”* but does not specify:
+
+- how the system knows whether on-site payment is allowed for a given event,  
+- how proof is represented in the system (file, note, flag).
+
+**Risks**  
+- Check-in operators might bypass normal payment flow without leaving a clear audit trail.  
+- Inconsistent behavior per event if not controlled.
+
+**Decision A5**  
+
+> On-site payment will be a **per-event configuration flag** (`allowOnSitePayment`).  
+> If enabled, the check-in interface will allow the operator to:
+> - confirm that proof of bank transfer was presented (stored as a text note, optionally with a reference ID),  
+> - mark the registration as paid,  
+> - and then complete check-in.
+
+No file upload of proof will be implemented at this stage; only structured notes linked to the registration.
+
+---
+
+## Section B: User Requirements (UR)
+
+This section lists **functional requirements** from the perspective of each user type.  
+Format: `UR-[Actor]-[Number]: Description`  
+Actors:
+
+- `ADMIN` – Administrator  
+- `PART` – Participant  
+- `CHECKIN` – Check-in Operator  
+
+### B1. Administrator Requirements
+
+**UR-ADMIN-01:** The system must allow an administrator to authenticate and access a protected administration area.  
+
+**UR-ADMIN-02:** The system must allow an administrator to create a new event by specifying at least: name, description, location, dates, time, maximum number of participants, and overall registration period. :contentReference[oaicite:1]{index=1}  
+
+**UR-ADMIN-03:** The system must allow an administrator to view, edit, and deactivate existing events.  
+
+**UR-ADMIN-04:** The system must allow an administrator to define multiple registration phases (Early, Late, During Event) for each event, including start and end dates for each phase. :contentReference[oaicite:2]{index=2}  
+
+**UR-ADMIN-05:** The system must allow an administrator to define different prices per registration phase for “Student” and “Non-student” registration types. :contentReference[oaicite:3]{index=3}  
+
+**UR-ADMIN-06:** The system must allow an administrator to define additional paid options (e.g., lunch, dinner, kits) per event, including name, description, price, and whether the option is optional or mandatory. :contentReference[oaicite:4]{index=4}  
+
+**UR-ADMIN-07:** The system must allow an administrator to consult a participant list per event, including: participant data, registration type (student/non-student), selected options, applied registration phase, total amount, and payment status. :contentReference[oaicite:5]{index=5}  
+
+**UR-ADMIN-08:** The system must allow an administrator to export or print participant lists to support event logistics. :contentReference[oaicite:6]{index=6}  
+
+**UR-ADMIN-09:** The system must allow an administrator to record payment information for each registration corresponding to bank transfers received (amount, date, notes) and to update the payment status accordingly (e.g., from “Pending” to “Paid”). :contentReference[oaicite:7]{index=7}  
+
+**UR-ADMIN-10:** The system must allow an administrator to correct or update payment records in exceptional cases (e.g., wrong amount, duplicated entry), keeping a clear payment status for each registration.  
+
+**UR-ADMIN-11:** The system must allow an administrator to configure whether on-site payment is exceptionally allowed for a given event. :contentReference[oaicite:8]{index=8}  
+
+**UR-ADMIN-12:** The system must allow an administrator to see high-level statistics per event (e.g., total registrations, total paid registrations, total expected amount), for monitoring purposes.
+
+---
+
+### B2. Participant Requirements
+
+**UR-PART-01:** The system must allow a participant to view a list of events that are currently open for registration. :contentReference[oaicite:9]{index=9}  
+
+**UR-PART-02:** The system must allow a participant to view detailed information about a selected event, including description, registration types (student/non-student), prices per phase, additional options, and payment instructions. :contentReference[oaicite:10]{index=10}  
+
+**UR-PART-03:** The system must allow a participant to initiate a registration for an event via a public registration form. :contentReference[oaicite:11]{index=11}  
+
+**UR-PART-04:** The system must allow a participant to enter personal data required by the organizers (e.g., name, email) in the registration form. :contentReference[oaicite:12]{index=12}  
+
+**UR-PART-05:** The system must allow a participant to select a registration type (Student or Non-student) for the event. :contentReference[oaicite:13]{index=13}  
+
+**UR-PART-06:** The system must allow a participant to select any available additional options (e.g., lunch, dinner, kits) offered for that event. :contentReference[oaicite:14]{index=14}  
+
+**UR-PART-07:** The system must present the calculated total amount to be paid (including base registration price and selected options) before the participant submits the registration. :contentReference[oaicite:15]{index=15}  
+
+**UR-PART-08:** The system must allow the participant to confirm and submit the registration, after which a new registration is created in “Pending Payment” status. :contentReference[oaicite:16]{index=16}  
+
+**UR-PART-09:** After submitting a registration, the system must display clear payment instructions for bank transfer, including IBAN, mandatory payment description/reference, and total amount. :contentReference[oaicite:17]{index=17}  
+
+**UR-PART-10:** The system must inform the participant that their registration will remain in “Pending Payment” status until the bank transfer is verified by an administrator. :contentReference[oaicite:18]{index=18}  
+
+**UR-PART-11 (optional extension):** The system should allow a participant to check the current status of their registration(s) (e.g., Pending Payment, Paid) using their email and a secure reference link.
+
+---
+
+### B3. Check-in Operator Requirements
+
+**UR-CHECKIN-01:** The system must allow a check-in operator (or admin acting as operator) to access a dedicated check-in interface for a specific event. :contentReference[oaicite:19]{index=19}  
+
+**UR-CHECKIN-02:** The system must allow the check-in operator to search for participants by name or email. :contentReference[oaicite:20]{index=20}  
+
+**UR-CHECKIN-03:** The system must show the check-in operator detailed information for a selected participant, including registration type, registration phase, selected options, and payment status. :contentReference[oaicite:21]{index=21}  
+
+**UR-CHECKIN-04:** The system must allow the check-in operator to register a check-in only if the participant’s registration status is “Paid”. :contentReference[oaicite:22]{index=22}  
+
+**UR-CHECKIN-05:** If on-site payment is exceptionally allowed for the event, the system must allow the check-in operator to record that proof of bank transfer was presented and then mark the registration as paid before completing check-in. :contentReference[oaicite:23]{index=23}  
+
+**UR-CHECKIN-06:** The system must record the date and time of each check-in, and which operator performed it, for audit purposes.
+
+---
+
+## Section C: System Requirements (SR)
+
+These are backend-oriented requirements describing **system behavior, data handling, and logic**.  
+Format: `SR-[Number]: Description`.
+
+### C1. Core Data and Multi-event Support
+
+**SR-01:** The system shall support the management of multiple events simultaneously, storing event data independently for each event. :contentReference[oaicite:24]{index=24}  
+
+**SR-02:** The system shall store, for each event, at least: name, description, location, dates, time, maximum number of participants, and overall registration period (start and end). :contentReference[oaicite:25]{index=25}  
+
+**SR-03:** The system shall store, for each event, a set of registration phases (e.g., Early, Late, During Event) with non-overlapping start and end dates. :contentReference[oaicite:26]{index=26}  
+
+**SR-04:** The system shall store, for each registration phase and each registration type (Student / Non-student), a specific price value. :contentReference[oaicite:27]{index=27}  
+
+**SR-05:** The system shall store additional options per event, including name, description, price, and a flag indicating whether the option is optional or mandatory. :contentReference[oaicite:28]{index=28}  
+
+---
+
+### C2. Registration Logic and Capacity
+
+**SR-06:** When a participant starts a registration, the system shall determine whether the current date/time falls within the overall registration period of that event; if not, registration shall be rejected with an appropriate message. :contentReference[oaicite:29]{index=29}  
+
+**SR-07:** When a participant starts a registration within the overall registration period, the system shall identify the active registration phase based on the current date/time. If no phase is active, registration shall be rejected. :contentReference[oaicite:30]{index=30}  
+
+**SR-08:** The system shall enforce the maximum number of participants per event by counting the total number of registrations (Pending + Paid). If the maximum is reached, further registration attempts shall be blocked for that event.  
+
+**SR-09:** The system shall calculate the total registration amount as:  
+`basePrice(phase, type) + sum(selectedOptions.price)` and display it to the participant before submitting the registration. :contentReference[oaicite:31]{index=31}  
+
+**SR-10:** The system shall create a registration record upon submission, storing: participant data, event ID, registration type, selected options, applied phase, total amount, and initial payment status “Pending”. :contentReference[oaicite:32]{index=32}  
+
+---
+
+### C3. Payment Handling – Bank Transfer Only
+
+**SR-11:** The system shall support **only bank transfer** as a payment method. No other payment methods (card, cash, online gateways) shall be implemented. :contentReference[oaicite:33]{index=33}  
+
+**SR-12:** Upon registration creation, the system shall generate and display **bank transfer instructions**, including at least: IBAN, mandatory payment description/reference, and amount to be transferred. :contentReference[oaicite:34]{index=34}  
+
+**SR-13:** The system shall store payment records for each registration, including amount transferred, transfer date, optional admin notes, and a confirmation flag. :contentReference[oaicite:35]{index=35}  
+
+**SR-14:** The system shall maintain a payment status field for each registration, at minimum with the values: “Pending Payment” and “Paid”. :contentReference[oaicite:36]{index=36}  
+
+**SR-15:** The system shall initially set the payment status of each new registration to “Pending Payment” and allow it to transition to “Paid” only after a corresponding payment record is created and confirmed by an administrator. :contentReference[oaicite:37]{index=37}  
+
+**SR-16:** The system shall allow administrators to edit or correct payment records, while ensuring that the current payment status remains consistent with the latest confirmed data.
+
+---
+
+### C4. Check-in Logic
+
+**SR-17:** The system shall provide a dedicated check-in interface that filters participants by event and allows search by name or email. :contentReference[oaicite:38]{index=38}  
+
+**SR-18:** For each found participant, the system shall display: registration type, registration phase, selected options, and current payment status. :contentReference[oaicite:39]{index=39}  
+
+**SR-19:** The system shall only allow the check-in action to be completed for registrations whose payment status is “Paid”, except as defined by the on-site payment rule. :contentReference[oaicite:40]{index=40}  
+
+**SR-20:** If on-site payment is allowed for the event, the system shall allow the check-in operator to record that proof of bank transfer was presented (as a text note linked to the registration) and to set payment status to “Paid” before completing check-in. :contentReference[oaicite:41]{index=41}  
+
+**SR-21:** The system shall store a check-in record containing at least: registration ID, check-in date/time, and operator ID (user performing the check-in). :contentReference[oaicite:42]{index=42}  
+
+---
+
+### C5. Administration, Export and Monitoring
+
+**SR-22:** The system shall provide an interface for administrators to view and filter participant lists by event, registration type, phase, options, and payment status. :contentReference[oaicite:43]{index=43}  
+
+**SR-23:** The system shall provide export functionality (e.g., CSV or printable HTML) for participant lists per event. :contentReference[oaicite:44]{index=44}  
+
+**SR-24:** The system shall compute summary metrics per event (e.g., total registrations, total paid registrations, total expected amount) and present them to administrators in a monitoring view.
+
+---
+
+These UR and SR definitions, together with the documented **assumptions and decisions** in Section A, form a clear foundation for the next phases of the project (Use Case modeling, data modeling, and backend design) in your GitHub Wiki.
