@@ -165,9 +165,9 @@ Actors:
 ---
 
 ### B3. Check-in Operator Requirements
+
 | Requirement ID   | Actor              | Description                                                                                                                                                                                                 |
 |------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-
 | UR-CHECKIN-01    | Check-in Operator | The system must allow a check-in operator (or admin acting as operator) to access a dedicated check-in interface for a specific event.                                                                    |
 | UR-CHECKIN-02    | Check-in Operator | The system must allow the check-in operator to search for participants by name or email.                                                                                                                   |
 | UR-CHECKIN-03    | Check-in Operator | The system must show the check-in operator detailed information for a selected participant, including registration type, registration phase, selected options, and payment status.                       |
