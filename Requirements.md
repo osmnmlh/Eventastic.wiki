@@ -143,6 +143,18 @@ Actors:
 | UR-ADMIN-10      | Administrator     | The system must allow an administrator to correct or update payment records in exceptional cases (e.g., wrong amount, duplicated entry), keeping a clear payment status for each registration.            |
 | UR-ADMIN-11      | Administrator     | The system must allow an administrator to configure whether on-site payment is exceptionally allowed for a given event.                                                                                   |
 | UR-ADMIN-12      | Administrator     | The system must allow an administrator to see high-level statistics per event (e.g., total registrations, total paid registrations, total expected amount), for monitoring purposes.                      |
+                                                                   |
+| UR-CHECKIN-02    | Check-in Operator | The system must allow the check-in operator to search for participants by name or email.                                                                                                                   |
+| UR-CHECKIN-03    | Check-in Operator | The system must show the check-in operator detailed information for a selected participant, including registration type, registration phase, selected options, and payment status.                       |
+| UR-CHECKIN-04    | Check-in Operator | The system must allow the check-in operator to register a check-in only if the participant’s registration status is “Paid”.                                                                               |
+| UR-CHECKIN-05    | Check-in Operator | If on-site payment is exceptionally allowed for the event, the system must allow the check-in operator to record that proof of bank transfer was presented and then mark the registration as paid before completing check-in. |
+| UR-CHECKIN-06    | Check-in Operator | The system must record the date and time of each check-in, and which operator performed it, for audit purposes.                                                                                           |
+
+---
+
+### B2. Participant Requirements
+| Requirement ID   | Actor              | Description                                                                                                                                                                                                 |
+|------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | UR-PART-01       | Participant       | The system must allow a participant to view a list of events that are currently open for registration.                                                                                                     |
 | UR-PART-02       | Participant       | The system must allow a participant to view detailed information about a selected event, including description, registration types (student/non-student), prices per phase, additional options, and payment instructions. |
 | UR-PART-03       | Participant       | The system must allow a participant to initiate a registration for an event via a public registration form.                                                                                                |
@@ -154,16 +166,7 @@ Actors:
 | UR-PART-09       | Participant       | After submitting a registration, the system must display clear payment instructions for bank transfer, including IBAN, mandatory payment description/reference, and total amount.                         |
 | UR-PART-10       | Participant       | The system must inform the participant that their registration will remain in “Pending Payment” status until the bank transfer is verified by an administrator.                                          |
 | UR-PART-11       | Participant       | (Optional extension) The system should allow a participant to check the current status of their registration(s) (e.g., Pending Payment, Paid) using their email and a secure reference link.              |
-| UR-CHECKIN-01    | Check-in Operator | The system must allow a check-in operator (or admin acting as operator) to access a dedicated check-in interface for a specific event.                                                                    |
-| UR-CHECKIN-02    | Check-in Operator | The system must allow the check-in operator to search for participants by name or email.                                                                                                                   |
-| UR-CHECKIN-03    | Check-in Operator | The system must show the check-in operator detailed information for a selected participant, including registration type, registration phase, selected options, and payment status.                       |
-| UR-CHECKIN-04    | Check-in Operator | The system must allow the check-in operator to register a check-in only if the participant’s registration status is “Paid”.                                                                               |
-| UR-CHECKIN-05    | Check-in Operator | If on-site payment is exceptionally allowed for the event, the system must allow the check-in operator to record that proof of bank transfer was presented and then mark the registration as paid before completing check-in. |
-| UR-CHECKIN-06    | Check-in Operator | The system must record the date and time of each check-in, and which operator performed it, for audit purposes.                                                                                           |
-
----
-
-### B2. Participant Requirements
+| UR-CHECKIN-01    | Check-in Operator | The system must allow a check-in operator (or admin acting as operator) to access a dedicated check-in interface for a specific event. 
 
 **UR-PART-01:** The system must allow a participant to view a list of events that are currently open for registration. :contentReference[oaicite:9]{index=9}  
 
@@ -190,6 +193,7 @@ Actors:
 ---
 
 ### B3. Check-in Operator Requirements
+
 
 **UR-CHECKIN-01:** The system must allow a check-in operator (or admin acting as operator) to access a dedicated check-in interface for a specific event. :contentReference[oaicite:19]{index=19}  
 
