@@ -5,8 +5,8 @@
 
 ## Group Members
 * **Student Name:** Osman Melih Gümüş (Number: ex68082)
-* **Student Name:** [Teodora Krasimirova Kancheva] (Number: ex69739)
-* **Student Name:** [Trayana Atanasova Atanasova ] (Number: ex68986)
+* **Student Name:** Teodora Krasimirova Kancheva (Number: ex69739)
+* **Student Name:** Trayana Atanasova Atanasova (Number: ex68986)
 
 ## Navigation
 Please use the sidebar to view the specification components:
