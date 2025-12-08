@@ -270,5 +270,3 @@ Format: `SR-[Number]: Description`.
 **SR-24:** The system shall compute summary metrics per event (e.g., total registrations, total paid registrations, total expected amount) and present them to administrators in a monitoring view.
 
 ---
-
-These UR and SR definitions, together with the documented **assumptions and decisions** in Section A, form a clear foundation for the next phases of the project (Use Case modeling, data modeling, and backend design) in your GitHub Wiki.
