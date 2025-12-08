@@ -1,6 +1,6 @@
 # Eventastic System Specification
 
-**Course:** INF13204L - Practical Work Part 1
+**Course:** INF13204L - Metodologias e Desenvolvimento de Software - Practical Work Part 1
 **Date:** December 14th
 
 ## Group Members
