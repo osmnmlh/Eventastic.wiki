@@ -168,28 +168,6 @@ Actors:
 | UR-PART-11       | Participant       | (Optional extension) The system should allow a participant to check the current status of their registration(s) (e.g., Pending Payment, Paid) using their email and a secure reference link.              |
 | UR-CHECKIN-01    | Check-in Operator | The system must allow a check-in operator (or admin acting as operator) to access a dedicated check-in interface for a specific event. 
 
-**UR-PART-01:** The system must allow a participant to view a list of events that are currently open for registration. :contentReference[oaicite:9]{index=9}  
-
-**UR-PART-02:** The system must allow a participant to view detailed information about a selected event, including description, registration types (student/non-student), prices per phase, additional options, and payment instructions. :contentReference[oaicite:10]{index=10}  
-
-**UR-PART-03:** The system must allow a participant to initiate a registration for an event via a public registration form. :contentReference[oaicite:11]{index=11}  
-
-**UR-PART-04:** The system must allow a participant to enter personal data required by the organizers (e.g., name, email) in the registration form. :contentReference[oaicite:12]{index=12}  
-
-**UR-PART-05:** The system must allow a participant to select a registration type (Student or Non-student) for the event. :contentReference[oaicite:13]{index=13}  
-
-**UR-PART-06:** The system must allow a participant to select any available additional options (e.g., lunch, dinner, kits) offered for that event. :contentReference[oaicite:14]{index=14}  
-
-**UR-PART-07:** The system must present the calculated total amount to be paid (including base registration price and selected options) before the participant submits the registration. :contentReference[oaicite:15]{index=15}  
-
-**UR-PART-08:** The system must allow the participant to confirm and submit the registration, after which a new registration is created in “Pending Payment” status. :contentReference[oaicite:16]{index=16}  
-
-**UR-PART-09:** After submitting a registration, the system must display clear payment instructions for bank transfer, including IBAN, mandatory payment description/reference, and total amount. :contentReference[oaicite:17]{index=17}  
-
-**UR-PART-10:** The system must inform the participant that their registration will remain in “Pending Payment” status until the bank transfer is verified by an administrator. :contentReference[oaicite:18]{index=18}  
-
-**UR-PART-11 (optional extension):** The system should allow a participant to check the current status of their registration(s) (e.g., Pending Payment, Paid) using their email and a secure reference link.
-
 ---
 
 ### B3. Check-in Operator Requirements
