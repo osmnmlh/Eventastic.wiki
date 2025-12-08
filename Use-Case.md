@@ -7,48 +7,53 @@ This page describes the **Use Case View** of the Eventastic backend system, base
 ## Part 1: Use Case Diagram (Mermaid.js)
 
 ```mermaid
-usecaseDiagram
-  actor "Administrator" as Admin
-  actor "Participant" as Part
-  actor "Check-in Operator" as CheckIn
+graph LR
+    %% Actors represented as Circles
+    Admin((Administrator))
+    Part((Participant))
+    CheckIn((Check-in Op))
 
-  package "Eventastic System" {
-    usecase "Admin Login" as UC1
-    usecase "Create / Edit Event" as UC2
-    usecase "Configure Registration Phases" as UC3
-    usecase "Configure Registration Prices" as UC4
-    usecase "Configure Additional Options" as UC5
-    usecase "View Participant List" as UC6
-    usecase "Export Participant List" as UC7
-    usecase "Confirm Bank Transfer" as UC8
-    usecase "Configure On-site Payment" as UC9
-    usecase "View Event Statistics" as UC10
+    %% System Boundary
+    subgraph Eventastic System
+        direction TB
+        UC1(Admin Login)
+        UC2(Create / Edit Event)
+        UC3(Config Reg Phases)
+        UC4(Config Prices)
+        UC5(Config Options)
+        UC6(View Participants)
+        UC7(Export List)
+        UC8(Confirm Bank Transfer)
+        UC9(Config On-site Pay)
+        UC10(View Statistics)
 
-    usecase "View Open Events" as UC11
-    usecase "View Event Details" as UC12
-    usecase "Register for Event" as UC13
-    usecase "View Registration Status" as UC14
+        UC11(View Open Events)
+        UC12(View Details)
+        UC13(Register for Event)
+        UC14(View Status)
 
-    usecase "Perform Check-in" as UC15
-  }
+        UC15(Perform Check-in)
+    end
 
-  Admin --> UC1
-  Admin --> UC2
-  Admin --> UC3
-  Admin --> UC4
-  Admin --> UC5
-  Admin --> UC6
-  Admin --> UC7
-  Admin --> UC8
-  Admin --> UC9
-  Admin --> UC10
+    %% Relationships
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+    Admin --> UC5
+    Admin --> UC6
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC9
+    Admin --> UC10
 
-  Part --> UC11
-  Part --> UC12
-  Part --> UC13
-  Part --> UC14
+    Part --> UC11
+    Part --> UC12
+    Part --> UC13
+    Part --> UC14
 
-  CheckIn --> UC15
+    CheckIn --> UC15
 
-  UC8 ..> UC6 : <<include>>
+    %% Includes (Dotted Line)
+    UC8 -.-> UC6
 ```
