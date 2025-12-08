@@ -4,7 +4,7 @@
 **Date:** December 14th
 
 ## Group Members
-* **Osman Melih Gümüş:** [Osman Melih Gümüş] (Number: ex68082)
+* **Student Name:** Osman Melih Gümüş (Number: ex68082)
 * **Student Name:** [Name 2] (Number: XXXXX)
 * **Student Name:** [Name 3] (Number: XXXXX)
 
