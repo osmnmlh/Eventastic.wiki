@@ -8,46 +8,47 @@ This page describes the **Use Case View** of the Eventastic backend system, base
 
 ```mermaid
 usecaseDiagram
-actor Administrator
-actor Participant
-actor "Check-in Operator" as CheckIn
+  actor "Administrator" as Admin
+  actor "Participant" as Part
+  actor "Check-in Operator" as CheckIn
 
-rectangle "Eventastic System" {
-  (Admin Login)
-  (Create / Edit Event)
-  (Configure Registration Phases)
-  (Configure Registration Prices)
-  (Configure Additional Options)
-  (View Participant List)
-  (Export Participant List)
-  (Confirm Bank Transfer)
-  (Configure On-site Payment)
-  (View Event Statistics)
+  package "Eventastic System" {
+    usecase "Admin Login" as UC1
+    usecase "Create / Edit Event" as UC2
+    usecase "Configure Registration Phases" as UC3
+    usecase "Configure Registration Prices" as UC4
+    usecase "Configure Additional Options" as UC5
+    usecase "View Participant List" as UC6
+    usecase "Export Participant List" as UC7
+    usecase "Confirm Bank Transfer" as UC8
+    usecase "Configure On-site Payment" as UC9
+    usecase "View Event Statistics" as UC10
 
-  (View Open Events)
-  (View Event Details)
-  (Register for Event)
-  (View Registration Status)
+    usecase "View Open Events" as UC11
+    usecase "View Event Details" as UC12
+    usecase "Register for Event" as UC13
+    usecase "View Registration Status" as UC14
 
-  (Perform Check-in)
-}
+    usecase "Perform Check-in" as UC15
+  }
 
-Administrator --> (Admin Login)
-Administrator --> (Create / Edit Event)
-Administrator --> (Configure Registration Phases)
-Administrator --> (Configure Registration Prices)
-Administrator --> (Configure Additional Options)
-Administrator --> (View Participant List)
-Administrator --> (Export Participant List)
-Administrator --> (Confirm Bank Transfer)
-Administrator --> (Configure On-site Payment)
-Administrator --> (View Event Statistics)
+  Admin --> UC1
+  Admin --> UC2
+  Admin --> UC3
+  Admin --> UC4
+  Admin --> UC5
+  Admin --> UC6
+  Admin --> UC7
+  Admin --> UC8
+  Admin --> UC9
+  Admin --> UC10
 
-Participant --> (View Open Events)
-Participant --> (View Event Details)
-Participant --> (Register for Event)
-Participant --> (View Registration Status)
+  Part --> UC11
+  Part --> UC12
+  Part --> UC13
+  Part --> UC14
 
-CheckIn --> (Perform Check-in)
+  CheckIn --> UC15
 
-(Confirm Bank Transfer) ..> (View Participant List) : <<include>>
+  UC8 ..> UC6 : <<include>>
+```
