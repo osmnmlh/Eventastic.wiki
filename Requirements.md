@@ -143,8 +143,7 @@ Actors:
 | UR-ADMIN-10          | Administrator     | The system must allow an administrator to correct or update payment records in exceptional cases (e.g., wrong amount, duplicated entry), keeping a clear payment status for each registration.            |
 | UR-ADMIN-11          | Administrator     | The system must allow an administrator to configure whether on-site payment is exceptionally allowed for a given event.                                                                                   |
 | UR-ADMIN-12          | Administrator     | The system must allow an administrator to see high-level statistics per event (e.g., total registrations, total paid registrations, total expected amount), for monitoring purposes.                      |
-                                                                   |
-
+                                                                 
 ---
 
 ### B2. Participant Requirements
