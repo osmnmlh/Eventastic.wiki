@@ -230,4 +230,4 @@ Format: `SR-[Number]: Description`.
 | SR-22          | Administration, Export and Monitoring  | The system shall provide an interface for administrators to view and filter participant lists by event, registration type, phase, options, and payment status.                                                             |
 | SR-23          | Administration, Export and Monitoring  | The system shall provide export functionality (e.g., CSV or printable HTML) for participant lists per event.                                                                                                              |
 | SR-24          | Administration, Export and Monitoring  | The system shall compute summary metrics per event (e.g., total registrations, total paid registrations, total expected amount) and present them to administrators in a monitoring view.                                  |
- 
+ ___
