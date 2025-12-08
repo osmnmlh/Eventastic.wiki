@@ -204,69 +204,30 @@ Format: `SR-[Number]: Description`.
 
 ### C1. Core Data and Multi-event Support
 
-**SR-01:** The system shall support the management of multiple events simultaneously, storing event data independently for each event. :contentReference[oaicite:24]{index=24}  
-
-**SR-02:** The system shall store, for each event, at least: name, description, location, dates, time, maximum number of participants, and overall registration period (start and end). :contentReference[oaicite:25]{index=25}  
-
-**SR-03:** The system shall store, for each event, a set of registration phases (e.g., Early, Late, During Event) with non-overlapping start and end dates. :contentReference[oaicite:26]{index=26}  
-
-**SR-04:** The system shall store, for each registration phase and each registration type (Student / Non-student), a specific price value. :contentReference[oaicite:27]{index=27}  
-
-**SR-05:** The system shall store additional options per event, including name, description, price, and a flag indicating whether the option is optional or mandatory. :contentReference[oaicite:28]{index=28}  
-
----
-
-### C2. Registration Logic and Capacity
-
-**SR-06:** When a participant starts a registration, the system shall determine whether the current date/time falls within the overall registration period of that event; if not, registration shall be rejected with an appropriate message. :contentReference[oaicite:29]{index=29}  
-
-**SR-07:** When a participant starts a registration within the overall registration period, the system shall identify the active registration phase based on the current date/time. If no phase is active, registration shall be rejected. :contentReference[oaicite:30]{index=30}  
-
-**SR-08:** The system shall enforce the maximum number of participants per event by counting the total number of registrations (Pending + Paid). If the maximum is reached, further registration attempts shall be blocked for that event.  
-
-**SR-09:** The system shall calculate the total registration amount as:  
-`basePrice(phase, type) + sum(selectedOptions.price)` and display it to the participant before submitting the registration. :contentReference[oaicite:31]{index=31}  
-
-**SR-10:** The system shall create a registration record upon submission, storing: participant data, event ID, registration type, selected options, applied phase, total amount, and initial payment status “Pending”. :contentReference[oaicite:32]{index=32}  
-
----
-
-### C3. Payment Handling – Bank Transfer Only
-
-**SR-11:** The system shall support **only bank transfer** as a payment method. No other payment methods (card, cash, online gateways) shall be implemented. :contentReference[oaicite:33]{index=33}  
-
-**SR-12:** Upon registration creation, the system shall generate and display **bank transfer instructions**, including at least: IBAN, mandatory payment description/reference, and amount to be transferred. :contentReference[oaicite:34]{index=34}  
-
-**SR-13:** The system shall store payment records for each registration, including amount transferred, transfer date, optional admin notes, and a confirmation flag. :contentReference[oaicite:35]{index=35}  
-
-**SR-14:** The system shall maintain a payment status field for each registration, at minimum with the values: “Pending Payment” and “Paid”. :contentReference[oaicite:36]{index=36}  
-
-**SR-15:** The system shall initially set the payment status of each new registration to “Pending Payment” and allow it to transition to “Paid” only after a corresponding payment record is created and confirmed by an administrator. :contentReference[oaicite:37]{index=37}  
-
-**SR-16:** The system shall allow administrators to edit or correct payment records, while ensuring that the current payment status remains consistent with the latest confirmed data.
-
----
-
-### C4. Check-in Logic
-
-**SR-17:** The system shall provide a dedicated check-in interface that filters participants by event and allows search by name or email. :contentReference[oaicite:38]{index=38}  
-
-**SR-18:** For each found participant, the system shall display: registration type, registration phase, selected options, and current payment status. :contentReference[oaicite:39]{index=39}  
-
-**SR-19:** The system shall only allow the check-in action to be completed for registrations whose payment status is “Paid”, except as defined by the on-site payment rule. :contentReference[oaicite:40]{index=40}  
-
-**SR-20:** If on-site payment is allowed for the event, the system shall allow the check-in operator to record that proof of bank transfer was presented (as a text note linked to the registration) and to set payment status to “Paid” before completing check-in. :contentReference[oaicite:41]{index=41}  
-
-**SR-21:** The system shall store a check-in record containing at least: registration ID, check-in date/time, and operator ID (user performing the check-in). :contentReference[oaicite:42]{index=42}  
-
----
-
-### C5. Administration, Export and Monitoring
-
-**SR-22:** The system shall provide an interface for administrators to view and filter participant lists by event, registration type, phase, options, and payment status. :contentReference[oaicite:43]{index=43}  
-
-**SR-23:** The system shall provide export functionality (e.g., CSV or printable HTML) for participant lists per event. :contentReference[oaicite:44]{index=44}  
-
-**SR-24:** The system shall compute summary metrics per event (e.g., total registrations, total paid registrations, total expected amount) and present them to administrators in a monitoring view.
-
----
+| Requirement ID | Category                               | Description                                                                                                                                                                                                                 |
+|----------------|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| SR-01          | Core Data and Multi-event Support      | The system shall support the management of multiple events simultaneously, storing event data independently for each event.                                                                                                |
+| SR-02          | Core Data and Multi-event Support      | The system shall store, for each event, at least: name, description, location, dates, time, maximum number of participants, and overall registration period (start and end).                                              |
+| SR-03          | Core Data and Multi-event Support      | The system shall store, for each event, a set of registration phases (e.g., Early, Late, During Event) with non-overlapping start and end dates.                                                                          |
+| SR-04          | Core Data and Multi-event Support      | The system shall store, for each registration phase and each registration type (Student / Non-student), a specific price value.                                                                                           |
+| SR-05          | Core Data and Multi-event Support      | The system shall store additional options per event, including name, description, price, and a flag indicating whether the option is optional or mandatory.                                                               |
+| SR-06          | Registration Logic and Capacity        | When a participant starts a registration, the system shall determine whether the current date/time falls within the overall registration period of that event; if not, registration shall be rejected with an appropriate message. |
+| SR-07          | Registration Logic and Capacity        | When a participant starts a registration within the overall registration period, the system shall identify the active registration phase based on the current date/time. If no phase is active, registration shall be rejected. |
+| SR-08          | Registration Logic and Capacity        | The system shall enforce the maximum number of participants per event by counting the total number of registrations (Pending + Paid). If the maximum is reached, further registration attempts shall be blocked for that event. |
+| SR-09          | Registration Logic and Capacity        | The system shall calculate the total registration amount as: basePrice(phase, type) + sum(selectedOptions.price) and display it to the participant before submitting the registration.                                     |
+| SR-10          | Registration Logic and Capacity        | The system shall create a registration record upon submission, storing: participant data, event ID, registration type, selected options, applied phase, total amount, and initial payment status “Pending”.                |
+| SR-11          | Payment Handling – Bank Transfer Only  | The system shall support only bank transfer as a payment method. No other payment methods (card, cash, online gateways) shall be implemented.                                                                             |
+| SR-12          | Payment Handling – Bank Transfer Only  | Upon registration creation, the system shall generate and display bank transfer instructions, including at least: IBAN, mandatory payment description/reference, and amount to be transferred.                             |
+| SR-13          | Payment Handling – Bank Transfer Only  | The system shall store payment records for each registration, including amount transferred, transfer date, optional admin notes, and a confirmation flag.                                                                  |
+| SR-14          | Payment Handling – Bank Transfer Only  | The system shall maintain a payment status field for each registration, at minimum with the values: “Pending Payment” and “Paid”.                                                                                          |
+| SR-15          | Payment Handling – Bank Transfer Only  | The system shall initially set the payment status of each new registration to “Pending Payment” and allow it to transition to “Paid” only after a corresponding payment record is created and confirmed by an administrator. |
+| SR-16          | Payment Handling – Bank Transfer Only  | The system shall allow administrators to edit or correct payment records, while ensuring that the current payment status remains consistent with the latest confirmed data.                                                |
+| SR-17          | Check-in Logic                         | The system shall provide a dedicated check-in interface that filters participants by event and allows search by name or email.                                                                                            |
+| SR-18          | Check-in Logic                         | For each found participant, the system shall display: registration type, registration phase, selected options, and current payment status.                                                                                |
+| SR-19          | Check-in Logic                         | The system shall only allow the check-in action to be completed for registrations whose payment status is “Paid”, except as defined by the on-site payment rule.                                                          |
+| SR-20          | Check-in Logic                         | If on-site payment is allowed for the event, the system shall allow the check-in operator to record that proof of bank transfer was presented (as a text note linked to the registration) and to set payment status to “Paid” before completing check-in. |
+| SR-21          | Check-in Logic                         | The system shall store a check-in record containing at least: registration ID, check-in date/time, and operator ID (user performing the check-in).                                                                        |
+| SR-22          | Administration, Export and Monitoring  | The system shall provide an interface for administrators to view and filter participant lists by event, registration type, phase, options, and payment status.                                                             |
+| SR-23          | Administration, Export and Monitoring  | The system shall provide export functionality (e.g., CSV or printable HTML) for participant lists per event.                                                                                                              |
+| SR-24          | Administration, Export and Monitoring  | The system shall compute summary metrics per event (e.g., total registrations, total paid registrations, total expected amount) and present them to administrators in a monitoring view.                                  |
+ 
