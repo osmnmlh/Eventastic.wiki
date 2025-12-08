@@ -129,7 +129,7 @@ Actors:
 
 ### B1. Administrator Requirements
 
-| Requirement ID   | Actor              | Description                                                                                                                                                                                                 |
+| Requirement ID     | Actor              | Description                                                                                                                                                                                                 |
 |------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | UR-ADMIN-01          | Administrator     | The system must allow an administrator to authenticate and access a protected administration area.                                                                                                         |
 | UR-ADMIN-02          | Administrator     | The system must allow an administrator to create a new event by specifying at least: name, description, location, dates, time, maximum number of participants, and overall registration period.           |
