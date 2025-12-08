@@ -129,29 +129,37 @@ Actors:
 
 ### B1. Administrator Requirements
 
-**UR-ADMIN-01:** The system must allow an administrator to authenticate and access a protected administration area.  
-
-**UR-ADMIN-02:** The system must allow an administrator to create a new event by specifying at least: name, description, location, dates, time, maximum number of participants, and overall registration period. :contentReference[oaicite:1]{index=1}  
-
-**UR-ADMIN-03:** The system must allow an administrator to view, edit, and deactivate existing events.  
-
-**UR-ADMIN-04:** The system must allow an administrator to define multiple registration phases (Early, Late, During Event) for each event, including start and end dates for each phase. :contentReference[oaicite:2]{index=2}  
-
-**UR-ADMIN-05:** The system must allow an administrator to define different prices per registration phase for “Student” and “Non-student” registration types. :contentReference[oaicite:3]{index=3}  
-
-**UR-ADMIN-06:** The system must allow an administrator to define additional paid options (e.g., lunch, dinner, kits) per event, including name, description, price, and whether the option is optional or mandatory. :contentReference[oaicite:4]{index=4}  
-
-**UR-ADMIN-07:** The system must allow an administrator to consult a participant list per event, including: participant data, registration type (student/non-student), selected options, applied registration phase, total amount, and payment status. :contentReference[oaicite:5]{index=5}  
-
-**UR-ADMIN-08:** The system must allow an administrator to export or print participant lists to support event logistics. :contentReference[oaicite:6]{index=6}  
-
-**UR-ADMIN-09:** The system must allow an administrator to record payment information for each registration corresponding to bank transfers received (amount, date, notes) and to update the payment status accordingly (e.g., from “Pending” to “Paid”). :contentReference[oaicite:7]{index=7}  
-
-**UR-ADMIN-10:** The system must allow an administrator to correct or update payment records in exceptional cases (e.g., wrong amount, duplicated entry), keeping a clear payment status for each registration.  
-
-**UR-ADMIN-11:** The system must allow an administrator to configure whether on-site payment is exceptionally allowed for a given event. :contentReference[oaicite:8]{index=8}  
-
-**UR-ADMIN-12:** The system must allow an administrator to see high-level statistics per event (e.g., total registrations, total paid registrations, total expected amount), for monitoring purposes.
+| Requirement ID   | Actor              | Description                                                                                                                                                                                                 |
+|------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| UR-ADMIN-01      | Administrator     | The system must allow an administrator to authenticate and access a protected administration area.                                                                                                         |
+| UR-ADMIN-02      | Administrator     | The system must allow an administrator to create a new event by specifying at least: name, description, location, dates, time, maximum number of participants, and overall registration period.           |
+| UR-ADMIN-03      | Administrator     | The system must allow an administrator to view, edit, and deactivate existing events.                                                                                                                      |
+| UR-ADMIN-04      | Administrator     | The system must allow an administrator to define multiple registration phases (Early, Late, During Event) for each event, including start and end dates for each phase.                                    |
+| UR-ADMIN-05      | Administrator     | The system must allow an administrator to define different prices per registration phase for “Student” and “Non-student” registration types.                                                              |
+| UR-ADMIN-06      | Administrator     | The system must allow an administrator to define additional paid options (e.g., lunch, dinner, kits) per event, including name, description, price, and whether the option is optional or mandatory.     |
+| UR-ADMIN-07      | Administrator     | The system must allow an administrator to consult a participant list per event, including: participant data, registration type (student/non-student), selected options, applied registration phase, total amount, and payment status. |
+| UR-ADMIN-08      | Administrator     | The system must allow an administrator to export or print participant lists to support event logistics.                                                                                                    |
+| UR-ADMIN-09      | Administrator     | The system must allow an administrator to record payment information for each registration corresponding to bank transfers received (amount, date, notes) and to update the payment status accordingly (e.g., from “Pending” to “Paid”). |
+| UR-ADMIN-10      | Administrator     | The system must allow an administrator to correct or update payment records in exceptional cases (e.g., wrong amount, duplicated entry), keeping a clear payment status for each registration.            |
+| UR-ADMIN-11      | Administrator     | The system must allow an administrator to configure whether on-site payment is exceptionally allowed for a given event.                                                                                   |
+| UR-ADMIN-12      | Administrator     | The system must allow an administrator to see high-level statistics per event (e.g., total registrations, total paid registrations, total expected amount), for monitoring purposes.                      |
+| UR-PART-01       | Participant       | The system must allow a participant to view a list of events that are currently open for registration.                                                                                                     |
+| UR-PART-02       | Participant       | The system must allow a participant to view detailed information about a selected event, including description, registration types (student/non-student), prices per phase, additional options, and payment instructions. |
+| UR-PART-03       | Participant       | The system must allow a participant to initiate a registration for an event via a public registration form.                                                                                                |
+| UR-PART-04       | Participant       | The system must allow a participant to enter personal data required by the organizers (e.g., name, email) in the registration form.                                                                       |
+| UR-PART-05       | Participant       | The system must allow a participant to select a registration type (Student or Non-student) for the event.                                                                                                  |
+| UR-PART-06       | Participant       | The system must allow a participant to select any available additional options (e.g., lunch, dinner, kits) offered for that event.                                                                        |
+| UR-PART-07       | Participant       | The system must present the calculated total amount to be paid (including base registration price and selected options) before the participant submits the registration.                                  |
+| UR-PART-08       | Participant       | The system must allow the participant to confirm and submit the registration, after which a new registration is created in “Pending Payment” status.                                                      |
+| UR-PART-09       | Participant       | After submitting a registration, the system must display clear payment instructions for bank transfer, including IBAN, mandatory payment description/reference, and total amount.                         |
+| UR-PART-10       | Participant       | The system must inform the participant that their registration will remain in “Pending Payment” status until the bank transfer is verified by an administrator.                                          |
+| UR-PART-11       | Participant       | (Optional extension) The system should allow a participant to check the current status of their registration(s) (e.g., Pending Payment, Paid) using their email and a secure reference link.              |
+| UR-CHECKIN-01    | Check-in Operator | The system must allow a check-in operator (or admin acting as operator) to access a dedicated check-in interface for a specific event.                                                                    |
+| UR-CHECKIN-02    | Check-in Operator | The system must allow the check-in operator to search for participants by name or email.                                                                                                                   |
+| UR-CHECKIN-03    | Check-in Operator | The system must show the check-in operator detailed information for a selected participant, including registration type, registration phase, selected options, and payment status.                       |
+| UR-CHECKIN-04    | Check-in Operator | The system must allow the check-in operator to register a check-in only if the participant’s registration status is “Paid”.                                                                               |
+| UR-CHECKIN-05    | Check-in Operator | If on-site payment is exceptionally allowed for the event, the system must allow the check-in operator to record that proof of bank transfer was presented and then mark the registration as paid before completing check-in. |
+| UR-CHECKIN-06    | Check-in Operator | The system must record the date and time of each check-in, and which operator performed it, for audit purposes.                                                                                           |
 
 ---
 
