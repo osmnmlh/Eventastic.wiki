@@ -131,7 +131,7 @@ Actors:
 
 | Requirement ID   | Actor              | Description                                                                                                                                                                                                 |
 |------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| UR-ADMIN-01          | Administrator     | The system must allow an administrator to authenticate and access a protected administration area.                                                                                                         |
+| UR-ADMIN-01              | Administrator     | The system must allow an administrator to authenticate and access a protected administration area.                                                                                                         |
 | UR-ADMIN-02          | Administrator     | The system must allow an administrator to create a new event by specifying at least: name, description, location, dates, time, maximum number of participants, and overall registration period.           |
 | UR-ADMIN-03          | Administrator     | The system must allow an administrator to view, edit, and deactivate existing events.                                                                                                                      |
 | UR-ADMIN-04          | Administrator     | The system must allow an administrator to define multiple registration phases (Early, Late, During Event) for each event, including start and end dates for each phase.                                    |
