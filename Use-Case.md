@@ -56,5 +56,4 @@ graph LR
 
     %% Includes (Dotted Line)
     UC8 -.->|&lt;&lt;include&gt;&gt;| UC6
-    CheckIn --> UC15
 ```
