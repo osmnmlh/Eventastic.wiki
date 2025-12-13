@@ -13,4 +13,4 @@ Please use the sidebar to view the specification components:
 1.  **[Requirements](https://github.com/osmnmlh/Eventastic/wiki/Requirements)**: User & System requirements and ambiguity analysis.
 2.  **[Use Cases](https://github.com/osmnmlh/Eventastic/wiki/Use-Case)**: Diagrams and textual descriptions.
 3.  **[Data Model](https://github.com/osmnmlh/Eventastic/wiki/Data-Model)**: Class diagram and pricing logic.
-4.  **[Work Report](https://github.com/osmnmlh/Eventastic/wiki/Implementation-Report)**: Final summary and design decisions.
+4.  **[Work Report](https://github.com/osmnmlh/Eventastic/wiki/Work-Report)**: Final summary and design decisions.
