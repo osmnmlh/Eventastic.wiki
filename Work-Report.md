@@ -6,7 +6,7 @@ Eventastic is an event management system designed to support the full lifecycle 
 
 - multiple events running in parallel,
 - online registrations for each event,
-- bank-transfer–based payments, and
+- bank-transfer–based payments,
 - participant check-in on the day of the event.
 
 A core requirement of the project is the distinction between **Student** and **Non-student** participants, with **different prices depending on both the registration phase** (Early, Late, During Event) and the participant type. The system therefore implements:
