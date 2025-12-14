@@ -55,7 +55,7 @@ The client explicitly constrained the payment method to **bank transfer only**, 
   - An admin matches bank statements with registrations.  
   - The admin records a **Payment** entry and sets the status to **Paid**.
 
-This led directly to the inclusion of a dedicated `Payment` class in the data model and the **UC-02: Confirm Bank Transfer** use case. It also ensures an auditable trail where multiple payments or corrections can be recorded for a single registration.
+This led directly to the inclusion of a dedicated `Payment` class in the data model and the **UC-08: Confirm Bank Transfer** use case. It also ensures an auditable trail where multiple payments or corrections can be recorded for a single registration.
 
 ### 2.3 Student Verification – Self-declaration
 
