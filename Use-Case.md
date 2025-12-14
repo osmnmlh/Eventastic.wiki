@@ -16,23 +16,23 @@ graph LR
     %% System Boundary
     subgraph Eventastic System
         direction TB
-        UC1(Admin Login)
-        UC2(Create / Edit Event)
-        UC3(Config Reg Phases)
-        UC4(Config Prices)
-        UC5(Config Options)
-        UC6(View Participants)
-        UC7(Export List)
-        UC8(Confirm Bank Transfer)
-        UC9(Config On-site Pay)
-        UC10(View Statistics)
+        UC1(UC1-Admin Login)
+        UC2(UC2-Create / Edit Event)
+        UC3(UC3-Config Reg Phases)
+        UC4(UC4-Config Prices)
+        UC5(UC5-Config Options)
+        UC6(UC6-View Participants)
+        UC7(UC7-Export List)
+        UC8(UC8-Confirm Bank Transfer)
+        UC9(UC9-Config On-site Pay)
+        UC10(UC10-View Statistics)
 
-        UC11(View Open Events)
-        UC12(View Details)
-        UC13(Register for Event)
-        UC14(View Status)
+        UC11(UC11-View Open Events)
+        UC12(UC12-View Details)
+        UC13(UC13-Register for Event)
+        UC14(UC14-View Status)
 
-        UC15(Perform Check-in)
+        UC15(UC15-Perform Check-in)
     end
 
     %% Relationships
