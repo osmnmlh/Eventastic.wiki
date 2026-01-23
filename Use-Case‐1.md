@@ -56,20 +56,23 @@ graph LR
 
   %% Includes / Extends
 
-UC01 -.->|<<include>>| UC13
-UC01 -.->|<<include>>| UC14
-UC01 -.->|<<include>>| UC15
-UC01 -.->|<<include>>| UC16
-UC01 -.->|<<include>>| UC17
-UC01 -.->|<<extend>>| UC18
-UC01 -.->|<<extend>>| UC19
+%% Includes / Extends (HTML-escaped labels)
 
-UC09 -.->|<<include>>| UC08
-UC04 -.->|<<include>>| UC08
+UC01 -.->|&lt;&lt;include&gt;&gt;| UC13
+UC01 -.->|&lt;&lt;include&gt;&gt;| UC14
+UC01 -.->|&lt;&lt;include&gt;&gt;| UC15
+UC01 -.->|&lt;&lt;include&gt;&gt;| UC16
+UC01 -.->|&lt;&lt;include&gt;&gt;| UC17
+UC01 -.->|&lt;&lt;extend&gt;&gt;| UC18
+UC01 -.->|&lt;&lt;extend&gt;&gt;| UC19
 
-UC05 -.->|<<include>>| UC20
-UC05 -.->|<<include>>| UC21
-UC05 -.->|<<extend>>| UC22
+UC09 -.->|&lt;&lt;include&gt;&gt;| UC08
+UC04 -.->|&lt;&lt;include&gt;&gt;| UC08
+
+UC05 -.->|&lt;&lt;include&gt;&gt;| UC20
+UC05 -.->|&lt;&lt;include&gt;&gt;| UC21
+UC05 -.->|&lt;&lt;extend&gt;&gt;| UC22
+
 
 ```
 
