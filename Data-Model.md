@@ -23,6 +23,8 @@ classDiagram
         +DateTime registrationEnd
         +boolean allowOnSitePayment
         +boolean active
+        +String bankIban
+        +String paymentInstructions
     }
 
     class RegistrationPhase {
